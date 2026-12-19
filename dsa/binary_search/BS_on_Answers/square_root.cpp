@@ -1,0 +1,24 @@
+#include <bits/stdc++.h>
+using namespace std;
+
+class Solution {
+public:
+    int mySqrt(int x) {
+        int low = 2, high = x/2;
+
+        if(x == 0) return 0;
+        if(x == 1) return 1;
+
+        while(low <= high){
+            int mid = low + (high - low)/2;
+
+            if ((long long)mid * mid == 1LL * x) return mid;
+            else if((long long)mid*mid > 1LL*x) high = mid - 1;
+            else low = mid + 1;
+        }
+
+        return high;
+    }
+};
+
+// https://leetcode.com/problems/sqrtx
